@@ -1,6 +1,6 @@
 #include <SFML/Graphics.hpp>
 
-float base_speed_x = 100.f;
+float base_speed_x = 2000.f;
 float base_speed_y = 0.0f;
 
 float b_start_x = 100.f;
@@ -47,6 +47,7 @@ int main() {
       clock.restart();
       if (!is_crash) {
         bullet.move(sf::Vector2f(speed_x*dt, speed_y*dt));
+        bullet.setPosition({w_x-b_wide, b_start_y});  
       }
 
       window.clear(sf::Color::Black);
