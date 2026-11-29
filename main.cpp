@@ -1,4 +1,8 @@
 #include <SFML/Graphics.hpp>
+#include <iostream>
+
+float g = 20.f;
+float e = 0.03f;
 
 float base_speed_x = 2000.f;
 float base_speed_y = 0.0f;
@@ -9,7 +13,14 @@ float b_wide = 10.f;
 
 float w_x = 450.f;
 
+float speed_x = base_speed_x;
+float speed_y = base_speed_y;
+float dt = 1.f / 60.f;
+float fps = 1.f / dt;
+
 float CrashTime() { return (w_x - (b_start_x+b_wide)) / base_speed_x; }
+
+float NewBV() { return -speed_x * e; }
 
 int main() {
     //visual setup
@@ -25,11 +36,8 @@ int main() {
   sf::Clock clock;
   sf::Clock global_clock;
   //window.setFramerateLimit(60);
-  float dt = 1.f / 60.f;
-  float fps = 1.f / dt;
 
-  float speed_x = base_speed_x;
-  float speed_y = base_speed_y;
+
   float crash_time = CrashTime();
   bool is_crash = false;
 
@@ -40,16 +48,18 @@ int main() {
       }
     }
     if (global_clock.getElapsedTime().asSeconds() <= crash_time &&
-        crash_time <= global_clock.getElapsedTime().asSeconds()+dt) {
+        crash_time <= global_clock.getElapsedTime().asSeconds()+dt && !is_crash) {
       is_crash = true;
+      bullet.setPosition({w_x - b_wide, b_start_y});
+      speed_x = NewBV();
+      std::cout << speed_x;
+     // is_crash = false;
     }
     if (clock.getElapsedTime().asSeconds() >= dt) {
       clock.restart();
-      if (!is_crash) {
-        bullet.move(sf::Vector2f(speed_x*dt, speed_y*dt));
-        bullet.setPosition({w_x-b_wide, b_start_y});  
-      }
-
+      bullet.move(sf::Vector2f(speed_x*dt, speed_y*dt));
+      speed_y = base_speed_y + g * global_clock.getElapsedTime().asSeconds();
+      std::cout << speed_x << " " << speed_y << "\n";
       window.clear(sf::Color::Black);
 
       window.draw(bullet);
