@@ -1,4 +1,4 @@
-#include <SFML/Graphics.hpp>
+/*#include <SFML/Graphics.hpp>
 #include <iostream>
 
 float g = 20.f;
@@ -71,3 +71,4 @@ int main() {
 
   return 0;
 }
+*/
